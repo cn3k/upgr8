@@ -6,6 +6,8 @@ pick what you have on the target, enter your IP and port, and get the correspond
 
 supports: shell upgrades, reverse shells, bind shells, file uploads, file downloads, port forwarding, pivoting, listeners, and encrypted shells for both Linux and Windows targets
 
+![img]("preview/upgr8.png")
+
 ## Disclaimer
 
 [!] This project is intended for educational purposes and authorized security testing only. Only use it on systems you own or have explicit permission to test.
