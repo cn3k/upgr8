@@ -1,0 +1,78 @@
+{
+  "category": "Listeners",
+  "entries": [
+    {
+      "id": "nc-listener",
+      "binaries": ["nc", "ncat"],
+      "platform": ["linux", "windows"],
+      "description": "Plain netcat listener, run on your box to catch shells or file transfers",
+      "commands": [
+        "nc -lvnp {PORT}"
+      ]
+    },
+    {
+      "id": "nc-catch-file",
+      "binaries": ["nc", "ncat"],
+      "platform": ["linux", "windows"],
+      "description": "Netcat listener catching a file the target pushes",
+      "commands": [
+        "nc -lvnp {PORT} > {FILE}"
+      ]
+    },
+    {
+      "id": "nc-send-file",
+      "binaries": ["nc", "ncat"],
+      "platform": ["linux", "windows"],
+      "description": "Netcat sender for when the target pulls a file from you",
+      "commands": [
+        "nc -lvnp {PORT} < {FILE}"
+      ]
+    },
+    {
+      "id": "socat-listener-pty",
+      "binaries": ["socat"],
+      "platform": ["linux"],
+      "description": "Socat PTY listener, use this to catch socat pty shells for full interactivity",
+      "commands": [
+        "socat file:`tty`,raw,echo=0 TCP-LISTEN:{PORT},reuseaddr"
+      ]
+    },
+    {
+      "id": "http-server",
+      "binaries": ["python", "python3"],
+      "platform": ["linux", "windows"],
+      "description": "Quick HTTP server to serve files for the target to pull, run in the directory containing {FILE}",
+      "commands": [
+        "python3 -m http.server {PORT}",
+        "python -m SimpleHTTPServer {PORT}"
+      ]
+    },
+    {
+      "id": "smb-server",
+      "binaries": ["impacket-smbserver"],
+      "platform": ["linux"],
+      "description": "Impacket SMB share for Windows targets to pull from",
+      "commands": [
+        "smbserver.py share . -smb2support"
+      ]
+    },
+    {
+      "id": "ftp-server",
+      "binaries": ["python", "python3"],
+      "platform": ["linux"],
+      "description": "Quick anonymous FTP server, pip install pyftpdlib first",
+      "commands": [
+        "python3 -m pyftpdlib -p {PORT} -w"
+      ]
+    },
+    {
+      "id": "rlwrap-nc",
+      "binaries": ["rlwrap"],
+      "platform": ["linux"],
+      "description": "Netcat listener with arrow-key history and readline support",
+      "commands": [
+        "rlwrap -cAr nc -lvnp {PORT}"
+      ]
+    }
+  ]
+}

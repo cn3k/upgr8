@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --c-accent: #6AECA7;
+  --c-bg: #060607;
+  --c-panel: #0E0E0F;
+}

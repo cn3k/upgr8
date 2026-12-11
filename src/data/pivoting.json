@@ -1,0 +1,60 @@
+{
+  "category": "Port Forwarding and Pivoting",
+  "entries": [
+    {
+      "id": "ssh-local",
+      "binaries": ["ssh"],
+      "platform": ["linux"],
+      "description": "Local forward, reach an internal service from your box through the target",
+      "commands": [
+        "ssh -L 8080:INTERNAL_IP:80 user@{IP} -N"
+      ]
+    },
+    {
+      "id": "ssh-dynamic",
+      "binaries": ["ssh"],
+      "platform": ["linux"],
+      "description": "SOCKS proxy through the target, use proxychains with socks5 127.0.0.1 1080",
+      "commands": [
+        "ssh -D 1080 user@{IP} -N"
+      ]
+    },
+    {
+      "id": "ssh-remote",
+      "binaries": ["ssh"],
+      "platform": ["linux"],
+      "description": "Remote forward, expose a service on the target to your box",
+      "commands": [
+        "ssh -R {PORT}:127.0.0.1:80 user@{IP} -N"
+      ]
+    },
+    {
+      "id": "chisel",
+      "binaries": ["chisel"],
+      "platform": ["linux", "windows"],
+      "attacker": "chisel server -p {PORT} --reverse",
+      "description": "Chisel SOCKS proxy when SSH is not available",
+      "commands": [
+        "chisel client {IP}:{PORT} R:socks"
+      ]
+    },
+    {
+      "id": "socat-relay",
+      "binaries": ["socat"],
+      "platform": ["linux"],
+      "description": "Plain TCP relay on the target to reach a deeper host",
+      "commands": [
+        "socat TCP-LISTEN:{PORT},fork TCP:INTERNAL_IP:80"
+      ]
+    },
+    {
+      "id": "sshuttle",
+      "binaries": ["sshuttle"],
+      "platform": ["linux"],
+      "description": "Run from your box, transparent VPN into the target subnet via SSH",
+      "commands": [
+        "sshuttle -r user@{IP} 10.0.0.0/8"
+      ]
+    }
+  ]
+}
